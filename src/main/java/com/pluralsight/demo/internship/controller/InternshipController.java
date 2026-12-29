@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import org.springframework.http.HttpStatus;
+import java.util.NoSuchElementException;
 
 @RestController
 @RequestMapping("/api/internships")
@@ -30,7 +31,7 @@ public class InternshipController {
         try {
             Internship internship = internshipService.getInternshipById(id);
             return ResponseEntity.ok(internship);
-        } catch (RuntimeException ex) {
+        } catch (NoSuchElementException ex) {
             return ResponseEntity.notFound().build();
         }
     }

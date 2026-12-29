@@ -6,7 +6,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.NoSuchElementException;
 
 @Service
 public class InternshipService {
@@ -22,15 +22,13 @@ public class InternshipService {
 
     public List<Internship> getAllInternships() {
         // Intentional flaw: filters out unpublished, might not be what we want
-        return internshipRepository.findAll().stream()
-                .filter(i -> i.isPublished())
-                .collect(Collectors.toList());
+        return internshipRepository.findAll();
     }
 
     public Internship getInternshipById(Long id) {
         // Intentional flaw: throws RuntimeException instead of proper exception
         return internshipRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Internship not found with id: " + id));
+                .orElseThrow(() -> new NoSuchElementException("Internship not found with id: " + id));
     }
 
     public Internship createInternship(Internship internship) {
