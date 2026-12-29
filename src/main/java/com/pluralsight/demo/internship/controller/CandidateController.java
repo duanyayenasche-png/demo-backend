@@ -6,6 +6,7 @@ import com.pluralsight.demo.internship.service.CandidateService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import java.util.NoSuchElementException;
 
 
 @RestController
@@ -27,12 +28,12 @@ public class CandidateController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Candidate> getCandidateById(@PathVariable Long id) {
-        Candidate candidate = candidateService.getCandidateById(id);
-
-        if (candidate == null) {
+        try {
+            Candidate candidate = candidateService.getCandidateById(id);
+            return ResponseEntity.ok(candidate);
+        } catch (NoSuchElementException ex) {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(candidate);
     }
 
     @PostMapping

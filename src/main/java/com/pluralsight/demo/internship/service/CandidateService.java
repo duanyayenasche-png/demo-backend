@@ -3,7 +3,7 @@ package com.pluralsight.demo.internship.service;
 import com.pluralsight.demo.internship.model.Candidate;
 import com.pluralsight.demo.internship.repository.CandidateRepository;
 import org.springframework.stereotype.Service;
-
+import java.util.NoSuchElementException;
 import java.util.List;
 
 @Service
@@ -22,7 +22,7 @@ public class CandidateService {
     public Candidate getCandidateById(Long id) {
         // Same flaw as InternshipService for consistency
         return candidateRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Candidate not found with id: " + id));
+                .orElseThrow(() -> new NoSuchElementException("Candidate not found with id: " + id));
     }
 
     public Candidate createCandidate(Candidate candidate) {
