@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import org.springframework.http.HttpStatus;
 
 @RestController
 @RequestMapping("/api/internships")
@@ -26,16 +27,19 @@ public class InternshipController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Internship> getInternshipById(@PathVariable Long id) {
-        // Intentional flaw: no try-catch, lets RuntimeException bubble up
-        Internship internship = internshipService.getInternshipById(id);
-        return ResponseEntity.ok(internship);
+        try {
+            Internship internship = internshipService.getInternshipById(id);
+            return ResponseEntity.ok(internship);
+        } catch (RuntimeException ex) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @PostMapping
     public ResponseEntity<Internship> createInternship(@RequestBody Internship internship) {
         // Intentional flaw: returns 200 OK instead of 201 CREATED
         Internship created = internshipService.createInternship(internship);
-        return ResponseEntity.ok(created);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
     @PutMapping("/{id}")
